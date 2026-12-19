@@ -1,0 +1,58 @@
+name: YTFlip
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  YTFlip:
+    type: application
+    platform: iOS
+    sources:
+      - path: YTFlipApp.swift
+    dependencies:
+      - target: YTFlipExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.ytflip
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: YouTube Flip
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+  YTFlipExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: SafariWebExtensionHandler.swift
+      - path: manifest.json
+        buildPhase: resources
+      - path: content.js
+        buildPhase: resources
+      - path: popup.html
+        buildPhase: resources
+      - path: popup.css
+        buildPhase: resources
+      - path: popup.js
+        buildPhase: resources
+      - path: icon16.png
+        buildPhase: resources
+      - path: icon48.png
+        buildPhase: resources
+      - path: icon128.png
+        buildPhase: resources
+    info:
+      path: Info-Extension.plist
+      properties:
+        CFBundleDisplayName: YouTube Flip
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.ytflip.Extension
+        GENERATE_INFOPLIST_FILE: NO

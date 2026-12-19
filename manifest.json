@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Flip",
+  "version": "6.9.1",
+  "description": "دوّر أو اقلب فيديوهات يوتيوب (90° / 180° / 270°، قلب أفقي وعمودي) بضغطة زر.",
+  "action": { "default_popup": "popup.html", "default_icon": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" } },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
+  "content_scripts": [
+    { "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"], "js": ["content.js"], "run_at": "document_idle" }
+  ]
+}
